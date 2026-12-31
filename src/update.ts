@@ -9,7 +9,7 @@ import { reactive } from 'vue';
 
 const CURRENT_VERSION = PLUGIN_VERSION;
 // 与原版隔离：指向本 fork，避免「检查更新」把改造过的提示词覆盖回上游版本
-const REMOTE_MANIFEST_URL = 'https://raw.githubusercontent.com/Zhangyunfan1566/ST-BaiBai-Image-NSFW/main/manifest.json';
+const REMOTE_MANIFEST_URL = 'https://raw.githubusercontent.com/Zhangyunfan1566/ST-BaiBai-Image-NSFW-Fushu/main/manifest.json';
 
 export const updateState = reactive({
   current: CURRENT_VERSION,
@@ -83,7 +83,7 @@ function extensionFolderName(): string {
   } catch {
     // 解析失败时回退固定目录名。
   }
-  return 'ST-BaiBai-Image';
+  return 'ST-BaiBai-Image-NSFW-Fushu';
 }
 
 async function discoverExtensionType(folder: string): Promise<'global' | 'local' | 'system' | null> {
