@@ -3,23 +3,23 @@ import { applyBodyWeight, applyBodyWeightToPlan, ensureSuperBody } from '@/autoT
 import type { ImagePlan } from '@/autoTag/protocol';
 
 describe('applyBodyWeight', () => {
-  it('把裸写的体型词包进 2:: 并相邻合成一组', () => {
+  it('把裸写的体型词包进 2.5:: 并相邻合成一组', () => {
     const out = applyBodyWeight('girl, large breasts, curvy, plump, wide hips, looking at viewer');
-    expect(out).toBe('girl, 2::large breasts, curvy, plump, wide hips::, looking at viewer');
+    expect(out).toBe('girl, 2.5::large breasts, curvy, plump, wide hips::, looking at viewer');
   });
 
   it('体重词之间夹了别的 tag 时分成两组', () => {
     const out = applyBodyWeight('girl, large breasts, smiling, thick thighs');
-    expect(out).toBe('girl, 2::large breasts::, smiling, 2::thick thighs::');
+    expect(out).toBe('girl, 2.5::large breasts::, smiling, 2.5::thick thighs::');
   });
 
   it('已有权重块原样保留，不会二次包裹', () => {
-    const out = applyBodyWeight('girl, 2::large breasts, curvy::, wide hips, smile');
-    expect(out).toBe('girl, 2::large breasts, curvy::, 2::wide hips::, smile');
+    const out = applyBodyWeight('girl, 2.5::large breasts, curvy::, wide hips, smile');
+    expect(out).toBe('girl, 2.5::large breasts, curvy::, 2.5::wide hips::, smile');
   });
 
   it('大小写不敏感', () => {
-    expect(applyBodyWeight('Large Breasts, Curvy')).toBe('2::Large Breasts, Curvy::');
+    expect(applyBodyWeight('Large Breasts, Curvy')).toBe('2.5::Large Breasts, Curvy::');
   });
 
   it('不在表里的词（含 small breasts）原样保留', () => {
@@ -49,9 +49,9 @@ describe('applyBodyWeightToPlan', () => {
 
   it('主 tag 只加权；角色 tag 补齐超级肥美词后再加权（NAI V5）', () => {
     applyBodyWeightToPlan(plan, true);
-    expect(plan.images[0].tag).toBe('1girl, 2::large breasts, wide hips::, smile');
+    expect(plan.images[0].tag).toBe('1girl, 2.5::large breasts, wide hips::, smile');
     expect(plan.images[0].characters[0].tag).toBe(
-      'girl, 2::huge ass, thick thighs::, looking at viewer, 2::large breasts, curvy, plump, belly, wide hips, long legs, mature female::',
+      'girl, 2.5::huge ass, thick thighs::, looking at viewer, 2.5::large breasts, curvy, plump, belly, wide hips, muscular thighs, voluminous thighs with realistic mass, long legs, tall female, mature female::',
     );
   });
 
@@ -69,7 +69,7 @@ describe('applyBodyWeightToPlan', () => {
     ];
     applyBodyWeightToPlan({ images: single }, false);
     expect(single[0].tag).toBe(
-      '1girl, long hair, smile, 2::large breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, long legs, mature female::',
+      '1girl, long hair, smile, 2.5::large breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, muscular thighs, voluminous thighs with realistic mass, long legs, tall female, mature female::',
     );
   });
 
@@ -84,7 +84,7 @@ describe('applyBodyWeightToPlan', () => {
 
   it('女性角色缺词时补齐，已有的不重复', () => {
     expect(ensureSuperBody('girl, large breasts, smile')).toBe(
-      'girl, large breasts, smile, curvy, plump, belly, wide hips, huge ass, thick thighs, long legs, mature female',
+      'girl, large breasts, smile, curvy, plump, belly, wide hips, huge ass, thick thighs, muscular thighs, voluminous thighs with realistic mass, long legs, tall female, mature female',
     );
   });
 });

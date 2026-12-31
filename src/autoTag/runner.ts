@@ -609,7 +609,7 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
       }
       for (const n of tagRes.unknown) unknownNames.add(n);
     }
-    // NAI 体型词权重兜底：模型漏写 2:: 时由插件补上（ComfyUI 不认这语法，不动它）。
+    // NAI 体型词权重兜底：模型漏写 2.5:: 时由插件补上（ComfyUI 不认这语法，不动它）。
     if (settings.defaultBackend === 'nai') applyBodyWeightToPlan(plan, profile.naiCharPrompts);
     if (unknownNames.size) {
       // 模型认为这是角色、却没给它建档 —— 该角色在图里将完全没有外貌。

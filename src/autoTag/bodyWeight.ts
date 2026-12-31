@@ -1,9 +1,9 @@
 /**
  * 丰满体型词的 NAI 权重后处理。
  *
- * 规范里已经要求模型把体型词写成 `2::...::`，但模型经常只写裸词（提示词太长、
+ * 规范里已经要求模型把体型词写成 `2.5::...::`，但模型经常只写裸词（提示词太长、
  * 指令被稀释）。这里在写回之前做一次确定性兜底：把裸写的体型词用 NAI 的精确
- * 权重语法 2.0 包成一组；已经带权重的块原样保留，绝不二次包裹。
+ * 权重语法 2.5 包成一组；已经带权重的块原样保留，绝不二次包裹。
  *
  * 只在 NAI 后端调用——ComfyUI 不认 `x::tag::` 语法。
  */
@@ -35,7 +35,10 @@ export const BODY_WEIGHT_TAGS: readonly string[] = [
   'ass focus',
   // 腿
   'thick thighs',
+  'muscular thighs',
+  'voluminous thighs with realistic mass',
   'long legs',
+  'tall female',
   'thigh focus',
   'cellulite',
   // 脸
@@ -63,7 +66,10 @@ export const SUPER_BODY_DEFAULT: readonly string[] = [
   'wide hips',
   'huge ass',
   'thick thighs',
+  'muscular thighs',
+  'voluminous thighs with realistic mass',
   'long legs',
+  'tall female',
   'mature female',
 ];
 
@@ -81,14 +87,14 @@ export function ensureSuperBody(tag: string): string {
   return `${tag}, ${missing.join(', ')}`;
 }
 
-/** NAI 权重块：`2::a, b::` / `-1.5::c::` —— 已带权重的原样保留。 */
+/** NAI 权重块：`2.5::a, b::` / `-1.5::c::` —— 已带权重的原样保留。 */
 const WEIGHT_BLOCK_RE = /-?\d*\.?\d+::[\s\S]*?::/g;
 const PH_OPEN = '\u0001';
 const PH_CLOSE = '\u0001';
 const PH_RE = /^\u0001(\d+)\u0001$/;
 
 /**
- * 给一条 tag 串里的体型词补上 `2::...::` 权重。
+ * 给一条 tag 串里的体型词补上 `2.5::...::` 权重。
  *
  * - 只认整词（trim + 小写比较）；`small breasts` 不在表里，不会被加权。
  * - 相邻的多个体型词合成一组：`large breasts, curvy, plump` → `2::large breasts, curvy, plump::`。
@@ -109,7 +115,7 @@ export function applyBodyWeight(tag: string): string {
   let group: string[] = [];
   const flush = () => {
     if (group.length === 0) return;
-    out.push(`2::${group.join(', ')}::`);
+    out.push(`2.5::${group.join(', ')}::`);
     group = [];
   };
 

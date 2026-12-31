@@ -1136,7 +1136,7 @@ describe('自然语言条件段 expandNlSections', () => {
     for (const text of thinkings) expect(text).toContain('超级肥美体型：');
   });
 
-  it('NAI 规范把丰满体型词包进 2:: 权重，ComfyUI 不用 NAI 权重语法', () => {
+  it('NAI 规范把丰满体型词包进 2.5:: 权重，ComfyUI 不用 NAI 权重语法', () => {
     const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
     const naiSpecs = [
       DEFAULT_NAI_V5_SPEC,
@@ -1144,20 +1144,20 @@ describe('自然语言条件段 expandNlSections', () => {
       ...BUILTIN_NAI_PROMPT_SETS.map(set => set.spec),
     ];
     for (const text of naiSpecs) {
-      expect(text).toContain('2::large breasts');
+      expect(text).toContain('2.5::large breasts');
       expect(text).toContain('(tag:1.5)');
       expect(text).toMatch(/NovelAI weighting|NovelAI 权重/);
     }
     // ComfyUI 不认 NAI 的 x::tag:: 语法，体重词不能带权重
     for (const set of illustrationComfy) {
-      expect(set.spec).not.toContain('2::');
+      expect(set.spec).not.toContain('2.5::');
     }
     // NAI 思维链的自查也核对权重
     for (const text of [DEFAULT_NAI_V5_THINKING, ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking)]) {
-      expect(text).toContain('2::…::');
+      expect(text).toContain('2.5::…::');
     }
-    // nvwa 破限词里同样写明体型词的 2:: 权重要求
-    expect(DEFAULT_JAILBREAK_PROMPT).toContain('2::large breasts');
+    // nvwa 破限词里同样写明体型词的 2.5:: 权重要求
+    expect(DEFAULT_JAILBREAK_PROMPT).toContain('2.5::large breasts');
     expect(DEFAULT_JAILBREAK_PROMPT).toContain('漏掉权重算输出未完成');
   });
 });

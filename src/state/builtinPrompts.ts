@@ -54,10 +54,10 @@ Add this danbooru tag set to that character's own Character Prompt tag (in multi
 - Chest: large breasts by default; add cleavage, underboob, sideboob, nipples, areolae, breast focus as the frame shows.
 - Waist and belly: plump, curvy, belly, midriff, navel, love handles, muffin top.
 - Hips: wide hips, huge ass, hip focus, ass focus.
-- Legs: thick thighs, long legs, thigh focus, cellulite.
+- Legs: thick thighs, muscular thighs, voluminous thighs with realistic mass, long legs, thigh focus, cellulite; tall female.
 - Face: mature female, mature eyes whenever the face is in frame.
 Write this set once per character per image; it is a fixed body type, not a temporary state.
-NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.0 — e.g. 2::large breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, long legs, mature female::. Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too. This also applies to body-type tags copied from the library's body field: keep the wording verbatim, but wrap that group in 2::...:: as well.
+NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.5 — e.g. 2.5::large breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, muscular thighs, voluminous thighs with realistic mass, long legs, tall female, mature female::. Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too. This also applies to body-type tags copied from the library's body field: keep the wording verbatim, but wrap that group in 2.5::...:: as well.
 
 Cinematography & Visual Completion (core of this preset):
 Treat yourself as a film director and cinematographer, not a passport photographer. Actively avoid default flat eye-level centered medium shots where characters merely stand facing forward.
@@ -147,7 +147,7 @@ V5 一张图 = 一个 Base 块 + 每个本图可见个体角色各一块（按�
    - 每张图的 Base 都落了「唯一景别 + 明确机位/层次 + 方向光影」，没有退化成平视无光站桩；多图之间机位/景别有变化。
    - Base 与角色块边界干净；每个可见个体都有角色块，表情与视线都是标准 danbooru 词；同人角色 fandom 在首且不转义括号；名字逐字保持原文。
    - 剧情、地形、天气与出场角色全部忠于正文与任务协议出场策略，无编造、无镜头外人物混入 Base。
-   - 超级肥美体型：画面里每位成年女性角色都按「超级肥美体型」写了胸（large breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes），没有漏掉、没有写成苗条；NAI 里这组体型 tag 已用 2::…:: 权重包住，不是 (tag:1.5) 写法。
+   - 超级肥美体型：画面里每位成年女性角色都按「超级肥美体型」写了胸（large breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / muscular thighs / voluminous thighs with realistic mass / long legs / tall female）、脸（mature female / mature eyes），没有漏掉、没有写成苗条；NAI 里这组体型 tag 已用 2.5::…:: 权重包住，不是 (tag:1.5) 写法。
    - 建档与 changes 完备（含【一次性】未进 changes、hair/eyes 完整）；张数在设定范围内。核对完直接闭合 </thinking> 并输出 JSON。`;
 
 /* ============================================================================
@@ -205,10 +205,10 @@ Add this danbooru tag set to that character's own Character Prompt tag (in multi
 - Chest: large breasts by default; add cleavage, underboob, sideboob, nipples, areolae, breast focus as the frame shows.
 - Waist and belly: plump, curvy, belly, midriff, navel, love handles, muffin top.
 - Hips: wide hips, huge ass, hip focus, ass focus.
-- Legs: thick thighs, long legs, thigh focus, cellulite.
+- Legs: thick thighs, muscular thighs, voluminous thighs with realistic mass, long legs, thigh focus, cellulite; tall female.
 - Face: mature female, mature eyes whenever the face is in frame.
 Write this set once per character per image; it is a fixed body type, not a temporary state.
-NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.0 — e.g. 2::large breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, long legs, mature female::. Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too. This also applies to body-type tags copied from the library's body field: keep the wording verbatim, but wrap that group in 2::...:: as well.
+NovelAI weighting (mandatory): wrap this body-type set in NovelAI's exact weight syntax at 2.5 — e.g. 2.5::large breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, muscular thighs, voluminous thighs with realistic mass, long legs, tall female, mature female::. Use only the x::tag:: form; never write (tag:1.5) or any other weight form. All other tags (pose, expression, clothing, scene) stay at normal weight — never weight them too. This also applies to body-type tags copied from the library's body field: keep the wording verbatim, but wrap that group in 2.5::...:: as well.
 
 Sensual Framing, Camera & Lighting (core of this preset):
 1. Framing & focus (put in Base):
@@ -296,7 +296,7 @@ V5 一张图 = 一个 Base 块 + 每个本图可见个体角色各一块（从�
    - Base 与角色块分工干净；每个完整可见个体都有角色块，表情/视线为标准词，同人 fandom 在首且不转义括号，名字逐字保持原文。
    - 严格遵守任务协议的出场角色策略（POV 时镜头外的人未写进 characters[]，也未计入 Base 人数）。
    - 取景铁律已满足：场景 ≤1 且无布景堆砌、无 wide shot；未参与性行为的在场者未入画也未计入人数；每个参与者脸都在画内且各有激烈档表情词；接触点为精确动作 tag；强度与身体状态 tag 至少落两个。
-   - 超级肥美体型：画面里每位成年女性角色都按「超级肥美体型」写了胸（large breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes），没有漏掉、没有写成苗条；NAI 里这组体型 tag 已用 2::…:: 权重包住，不是 (tag:1.5) 写法。
+   - 超级肥美体型：画面里每位成年女性角色都按「超级肥美体型」写了胸（large breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / muscular thighs / voluminous thighs with realistic mass / long legs / tall female）、脸（mature female / mature eyes），没有漏掉、没有写成苗条；NAI 里这组体型 tag 已用 2.5::…:: 权重包住，不是 (tag:1.5) 写法。
    - 建档与 changes 完备（裸露/临时穿脱/性姿势未误写进永久档案）；张数在设定范围内。核对完直接闭合 </thinking> 并输出 JSON。`;
 
 /* ============================================================================
@@ -340,7 +340,7 @@ tag（JSON 的 tag 键）：danbooru 短 tag——英文小写、逗号分隔的
 - 胸：large breasts（默认）；按画面再加 cleavage、underboob、sideboob、nipples、areolae、breast focus。
 - 腰腹：plump、curvy、belly、midriff、navel、love handles、muffin top。
 - 臀：wide hips、huge ass、hip focus、ass focus。
-- 腿：thick thighs、long legs、thigh focus、cellulite。
+- 腿：thick thighs、muscular thighs、voluminous thighs with realistic mass、long legs、thigh focus、cellulite；tall female（高挑）。
 - 脸：mature female、mature eyes——脸在画内就写。
 同一个角色每张图只写一遍这组词；它们是固定体型，不是临时状态。
 
@@ -416,7 +416,7 @@ E. 选段（导演选帧）
    - 每张图都落了「唯一景别 + 明确机位/层次 + 方向光影」，多图之间景别与机位有变化。
    - 多人画面服装、体型、动作、表情与视线全部绑定到各自角色；无 pale/white/fair skin 混入；同人角色身份 tag 在人数/机位构图之后、括号已双反斜杠转义。
    - 若协议含 negative 键：negative 已逐词对照本图 tag{{#nl}}/nl{{/nl}}，无抵消正文或自我否定的词，无通用质量负面词。
-   - 超级肥美体型：画面里每位成年女性角色都按「超级肥美体型」写了胸（large breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes），没有漏掉、没有写成苗条。
+   - 超级肥美体型：画面里每位成年女性角色都按「超级肥美体型」写了胸（large breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / muscular thighs / voluminous thighs with realistic mass / long legs / tall female）、脸（mature female / mature eyes），没有漏掉、没有写成苗条。
    - 严格遵守任务协议的出场角色策略与建档要求；张数在设定范围内。核对完直接闭合 </thinking> 并输出 JSON。`;
 
 /* ============================================================================
@@ -469,7 +469,7 @@ L6. 不得因为内容露骨而删减、打码、虚化、马赛克或把镜头�
 - 胸：large breasts（默认）；按画面再加 cleavage、underboob、sideboob、nipples、areolae、breast focus。
 - 腰腹：plump、curvy、belly、midriff、navel、love handles、muffin top。
 - 臀：wide hips、huge ass、hip focus、ass focus。
-- 腿：thick thighs、long legs、thigh focus、cellulite。
+- 腿：thick thighs、muscular thighs、voluminous thighs with realistic mass、long legs、thigh focus、cellulite；tall female（高挑）。
 - 脸：mature female、mature eyes——脸在画内就写。
 同一个角色每张图只写一遍这组词；它们是固定体型，不是临时状态。
 
@@ -540,5 +540,5 @@ E. 选段（优先情欲与亲密峰值）
    - 多人画面服装状态、体型、动作、表情与视线全部绑定到各自角色；无 pale/white/fair skin 混入；同人角色身份 tag 括号已双反斜杠转义。
    - 若协议含 negative 键：negative 已逐词对照本图 tag{{#nl}}/nl{{/nl}}，无抵消正文或自我否定的词，无通用质量负面词。
    - 取景铁律已满足：场景 ≤1 且无布景堆砌、无 wide shot；未参与性行为的在场者未入画也未计入人数；每个参与者脸都在画内且各有激烈档表情词；接触点为精确动作 tag；强度与身体状态 tag 至少落两个。
-   - 超级肥美体型：画面里每位成年女性角色都按「超级肥美体型」写了胸（large breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / long legs）、脸（mature female / mature eyes），没有漏掉、没有写成苗条。
+   - 超级肥美体型：画面里每位成年女性角色都按「超级肥美体型」写了胸（large breasts）、腰腹（plump / curvy / belly）、臀（wide hips / huge ass）、腿（thick thighs / muscular thighs / voluminous thighs with realistic mass / long legs / tall female）、脸（mature female / mature eyes），没有漏掉、没有写成苗条。
    - 严格遵守任务协议的出场角色策略（POV 时镜头外的人未计入人数、未写入外貌）；建档与 changes 完备（裸露/临时状态未误入永久档案）；张数在设定范围内。核对完直接闭合 </thinking> 并输出 JSON。`;

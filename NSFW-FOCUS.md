@@ -646,3 +646,26 @@ npx vue-tsc --noEmit  →  0 错误
 npx vitest run        →  72 文件 / 953 passed, 3 skipped
 vite build            →  dist/index.js 807.6 kB
 ```
+
+---
+
+## 肥熟版 1.1.0：腿部体型词并入 2.5 总组
+
+用户给的一组腿/胯词（原写作 `3::...::` 与 `2.4::...::` 两层权重）取消掉，
+全部并进体型总组，并把总体的体型权重从 2.0 提到 2.5：
+
+```
+2.5::large breasts, curvy, plump, belly, wide hips, huge ass, thick thighs,
+muscular thighs, voluminous thighs with realistic mass, long legs, tall female,
+mature female::
+```
+
+改动位置：
+- 7 套规范「超级肥美体型」条款的示例与权重数值（2.0 → 2.5）
+- 7 条思维链自查句里的 `2::…::` → `2.5::…::`
+- nvwa 破限词里同款句
+- 代码兜底 `bodyWeight.ts`：`SUPER_BODY_DEFAULT` / `BODY_WEIGHT_TAGS` 加进
+  `muscular thighs`、`voluminous thighs with realistic mass`、`tall female`，
+  自动补的权重组从 `2::` 改成 `2.5::`
+
+验证：vue-tsc 0 错误；vitest 953 passed / 3 skipped；build 809.3 kB。
