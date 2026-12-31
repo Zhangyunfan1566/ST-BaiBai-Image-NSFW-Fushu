@@ -13,7 +13,7 @@ const VISIBLE_BACKENDS = BACKENDS.filter(b => b.value !== 'webui');
 
 // 上次停在哪个渠道页签:与 activePage 同理——纯本机浏览态,存 localStorage,
 // 不进 settings.json(翻页签即回写服务器太频繁,且跨设备同步无意义)。
-const TAB_STORAGE_KEY = 'bbi.backend.tab.v1';
+const TAB_STORAGE_KEY = 'bbi.fushu.backend.tab.v1';
 
 function loadViewing(): BackendId | null {
   try {

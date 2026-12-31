@@ -234,9 +234,9 @@ function pruneEmptyCardSet() {
  * 标题行兼作折叠开关;折叠态是本机视图偏好,走 localStorage、不进设置(跨设备同步没意义)。 */
 type FoldKey = Scope | 'cardRef';
 const COLLAPSE_KEYS: Record<FoldKey, string> = {
-  global: 'bbi.ui.charGlobalCollapsed.v1',
-  chat: 'bbi.ui.charChatCollapsed.v1',
-  cardRef: 'bbi.ui.charCardRefCollapsed.v1',
+  global: 'bbi.fushu.ui.charGlobalCollapsed.v1',
+  chat: 'bbi.fushu.ui.charChatCollapsed.v1',
+  cardRef: 'bbi.fushu.ui.charCardRefCollapsed.v1',
 };
 function loadCollapsed(key: string): boolean {
   try {
@@ -286,11 +286,11 @@ function confirmEntry() {
   if (!d) return;
   const name = d.name.trim();
   if (!name) {
-    toastr.warning('角色名不能为空', '柏宝绘·性爱聚焦');
+    toastr.warning('角色名不能为空', '柏宝绘·肥熟版');
     return;
   }
   if (!previewTag.value) {
-    toastr.warning('至少填一个外貌字段(或整串 tag)', '柏宝绘·性爱聚焦');
+    toastr.warning('至少填一个外貌字段(或整串 tag)', '柏宝绘·肥熟版');
     return;
   }
   const entryData: CharTagEntry = {
@@ -331,7 +331,7 @@ function confirmPromote() {
   confirmPromoteOpen.value = false;
   if (!editingName.value) return;
   if (promoteCharTagToGlobal(editingName.value)) {
-    toastr.success(`「${editingName.value}」已提升为全局角色,所有聊天生效`, '柏宝绘·性爱聚焦');
+    toastr.success(`「${editingName.value}」已提升为全局角色,所有聊天生效`, '柏宝绘·肥熟版');
   }
   closeEntry();
 }
@@ -340,7 +340,7 @@ function copyToChat() {
   if (!editingName.value) return;
   const name = editingName.value;
   if (copyGlobalCharTagToChat(name)) {
-    toastr.success(`已把「${name}」复制到本聊天,之后本聊天以副本为准`, '柏宝绘·性爱聚焦');
+    toastr.success(`已把「${name}」复制到本聊天,之后本聊天以副本为准`, '柏宝绘·肥熟版');
   }
   closeEntry();
 }
@@ -351,13 +351,13 @@ async function regenerateFromBook() {
   if (!d) return;
   const name = d.name.trim();
   if (!name) {
-    toastr.warning('先填写角色名', '柏宝绘·性爱聚焦');
+    toastr.warning('先填写角色名', '柏宝绘·肥熟版');
     return;
   }
   const ctx = getContext();
   const floor = (ctx?.chat.length ?? 0) - 1;
   if (!ctx || floor < 0) {
-    toastr.info('当前没有打开的聊天', '柏宝绘·性爱聚焦');
+    toastr.info('当前没有打开的聊天', '柏宝绘·肥熟版');
     return;
   }
   regenerating.value = true;
@@ -365,12 +365,12 @@ async function regenerateFromBook() {
     const memory = readBookMemory(floor, ctx.chat[floor]?.mes ?? '', ctx.name1);
     const role = memory?.roles.find(r => r.name === name);
     if (!role?.desc) {
-      toastr.info('柏宝书最新状态里没有该角色的外貌记录,可手动填写', '柏宝绘·性爱聚焦');
+      toastr.info('柏宝书最新状态里没有该角色的外貌记录,可手动填写', '柏宝绘·肥熟版');
       return;
     }
     const [result] = await generateCharTags([{ name, desc: role.desc }]);
     if (!result) {
-      toastr.warning('模型没有返回该角色的 tag,请重试或手动填写', '柏宝绘·性爱聚焦');
+      toastr.warning('模型没有返回该角色的 tag,请重试或手动填写', '柏宝绘·肥熟版');
       return;
     }
     const fields = { ...emptyCharFields(), ...result.fields };
@@ -378,9 +378,9 @@ async function regenerateFromBook() {
     d.raw = '';
     draftSource.value = 'book';
     draftDesc.value = role.desc;
-    toastr.success('已按柏宝书最新外貌生成,点「完成」保存', '柏宝绘·性爱聚焦');
+    toastr.success('已按柏宝书最新外貌生成,点「完成」保存', '柏宝绘·肥熟版');
   } catch (error) {
-    toastr.error(error instanceof Error ? error.message : String(error), '柏宝绘·性爱聚焦');
+    toastr.error(error instanceof Error ? error.message : String(error), '柏宝绘·肥熟版');
   } finally {
     regenerating.value = false;
   }
@@ -406,9 +406,9 @@ function confirmRollback() {
   pendingRollback.value = null;
   if (!p) return;
   if (rollbackCharTag(p.name, p.record)) {
-    toastr.success(`已回滚「${p.name}」的${fieldLabel(p.record.field)}变更`, '柏宝绘·性爱聚焦');
+    toastr.success(`已回滚「${p.name}」的${fieldLabel(p.record.field)}变更`, '柏宝绘·肥熟版');
   } else {
-    toastr.warning('回滚失败:条目可能已删除', '柏宝绘·性爱聚焦');
+    toastr.warning('回滚失败:条目可能已删除', '柏宝绘·肥熟版');
   }
 }
 

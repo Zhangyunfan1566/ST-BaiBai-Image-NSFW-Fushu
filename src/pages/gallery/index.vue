@@ -21,7 +21,7 @@ import { computed, onMounted, ref } from 'vue';
  * `user/images/柏宝绘_<角色名>/` 的目录名还原。
  *
  * 【删除】支持多选删除,但**只删文件、不碰聊天记录**:图片路径同时被
- * message.extra.bbiImage 引用,而图库按目录列图、指针散在各个聊天里,两者之间没有反向
+ * message.extra.bbiFushuImage 引用,而图库按目录列图、指针散在各个聊天里,两者之间没有反向
  * 索引(扫全库反查不可行,见 floor/storage.ts 顶部)。破指针由楼层卡片侧运行时降级兜底:
  * 卡片的 <img> @error 会确认 404 后把这张图记进 floor/missingImages.ts,翻页器与张数
  * 随即按存活口径重算,全删光则退回「生成图片」态。删完本页也会就地标记,免得用户
@@ -305,7 +305,7 @@ const filtered = computed(() => {
 const totalImages = computed(() => groups.value.reduce((n, g) => n + g.images.length, 0));
 
 /* 默认折叠,仅记录手动展开的分组。旧 collapsed 列表不能反推哪些组是手动展开的。 */
-const EXPANDED_KEY = 'bbi.ui.galleryExpanded.v1';
+const EXPANDED_KEY = 'bbi.fushu.ui.galleryExpanded.v1';
 
 function loadExpanded(): Set<string> {
   try {

@@ -2,7 +2,8 @@
 
 > 本仓库是 [`baibai-git/ST-BaiBai-Image`](https://github.com/baibai-git/ST-BaiBai-Image)（柏宝绘）的 fork。
 > **改动集中在内置提示词**，外加一层与原版共存的命名空间隔离；UI 布局与后端协议逻辑未动。
-> 版本号：`0.4.0-nsfw`（上游 `0.3.10`）
+> **肥熟版 1.0.0**：本仓库是 [柏宝绘·性爱聚焦](https://github.com/Zhangyunfan1566/ST-BaiBai-Image-NSFW) 的 0.4.7（`7d8e4bd`）单独拆出的插件，内容与 0.4.7 相同；显示名、存储命名空间、公开接口名都改成肥熟版专用，可与其他版本同时安装。
+> 版本号：`1.0.0`（内容基线 `0.4.7-nsfw`，上游 `0.3.10`）
 >
 > 提示词位置随上游版本变过：0.3.5 及以前在 `src/state/settings.ts` 的 `DEFAULT_*` 常量里；
 > 0.4.0 起上游把「电影镜头 / 涩图特化」两套新预设放进了 `src/state/builtinPrompts.ts`，

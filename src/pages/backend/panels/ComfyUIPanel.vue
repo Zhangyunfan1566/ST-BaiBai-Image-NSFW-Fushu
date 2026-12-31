@@ -402,7 +402,7 @@ function savePromptSet() {
   } else {
     const target = settings.comfyui.promptSets.find(p => p.id === e.id);
     if (!target) {
-      toastr.error('这套提示词已被删除', '柏宝绘·性爱聚焦');
+      toastr.error('这套提示词已被删除', '柏宝绘·肥熟版');
       closePromptSet();
       return;
     }
@@ -554,7 +554,7 @@ async function onFetchModels(silent = false) {
         lists.value.mode === 'server'
           ? '已拉取模型列表(ST 转发;LoRA/CLIP 需手输文件名)'
           : '已拉取模型列表',
-        '柏宝绘·性爱聚焦',
+        '柏宝绘·肥熟版',
       );
     }
   } catch (error) {
@@ -745,7 +745,7 @@ async function onAutoConfigure() {
   try {
     const result = await configureWorkflowWithAi(plan.value.workflow);
     if (!result.changes.length) {
-      toastr.info('工作流中的动态参数已经配置，无需修改', '柏宝绘·性爱聚焦');
+      toastr.info('工作流中的动态参数已经配置，无需修改', '柏宝绘·肥熟版');
       return;
     }
     assistResult.value = result;
@@ -775,9 +775,9 @@ function applyAssist() {
     target.workflow = assistDraft.value;
     const name = target.name;
     closeAssist();
-    toastr.success(`已应用 AI 配置的工作流（${name}）`, '柏宝绘·性爱聚焦');
+    toastr.success(`已应用 AI 配置的工作流（${name}）`, '柏宝绘·肥熟版');
     if (placeholders.includes('nl') && !target.naturalLanguage) {
-      toastr.info('工作流已配置 %nl%；需要时请在方案的「画面」里开启「生成自然语言」', '柏宝绘·性爱聚焦');
+      toastr.info('工作流已配置 %nl%；需要时请在方案的「画面」里开启「生成自然语言」', '柏宝绘·肥熟版');
     }
   } catch (error) {
     toastr.error(errorMessage(error), '工作流无法应用');

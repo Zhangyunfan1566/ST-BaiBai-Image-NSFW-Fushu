@@ -171,7 +171,7 @@ describe('safe message editing', () => {
         'chat-a',
         0,
         original,
-        { key: 'bbiCharChanges', value: { v: 1, swipe: 0, ops: [] } },
+        { key: 'bbiFushuCharChanges', value: { v: 1, swipe: 0, ops: [] } },
       ),
     ).resolves.toBe('floor-changed');
     expect(other.mes).toBe('原文');
@@ -206,7 +206,7 @@ describe('safe message editing', () => {
         'chat-a',
         0,
         message,
-        { key: 'bbiCharChanges', value: { v: 1, swipe: 0, ops: [] } },
+        { key: 'bbiFushuCharChanges', value: { v: 1, swipe: 0, ops: [] } },
       ),
     ).rejects.toThrow('save failed');
     expect(message.mes).toBe('原文');

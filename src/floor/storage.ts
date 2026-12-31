@@ -13,7 +13,7 @@ import { settings } from '@/state/settings';
  * 两层分离：
  * - 新图片二进制 → ST 文件系统（user/images/柏宝绘_<角色名>/），extra 只存指针 path。
  *   旧 user/files 图片保留原位，不迁移、不删除。
- * - 元数据 → message.extra.bbiImage = { [swipeId]: { [promptHash]: BbiImageEntry[] } }
+ * - 元数据 → message.extra.bbiFushuImage = { [swipeId]: { [promptHash]: BbiImageEntry[] } }
  *   按 swipeId 分桶（滑动互不污染）；promptHash 键下是历史列表（时间正序，
  *   最新在末尾，卡片翻页浏览）；水合时用当前 tag 原文重算 hash 做 stale 检测。
  *
@@ -47,7 +47,7 @@ export interface BbiImageEntry {
 /** [swipeId][promptHash] = 历史 entry 列表。 */
 export type BbiImageStore = Record<string, Record<string, BbiImageEntry[]>>;
 
-export const BBI_IMAGE_EXTRA_KEY = 'bbiImage';
+export const BBI_IMAGE_EXTRA_KEY = 'bbiFushuImage';
 
 /* —— hash 与命名 —— */
 

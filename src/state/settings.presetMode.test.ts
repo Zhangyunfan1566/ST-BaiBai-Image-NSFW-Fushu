@@ -56,7 +56,7 @@ describe('API 预设模式共享存储（baibai_api_preset_settings）', () => {
 
   it('无共享存储且默认全独立时，不创建空共享存储，保持消费者模式', async () => {
     const ext: Record<string, any> = {
-      baibai_image_nsfw: {
+      baibai_image_fushu: {
         assignments: { tagGen: 'ch_1' },
         channels: [{ id: 'ch_1', name: '渠道1', url: 'https://example.com', model: 'm' }],
       },

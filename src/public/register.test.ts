@@ -14,7 +14,7 @@ const { PUBLIC_CHANGED_EVENT, PUBLIC_READY_EVENT, registerPublicInterface } =
   await import('@/public/register');
 
 function api(): STBaiBaiImageApi {
-  return (globalThis as { STBaiBaiImage?: STBaiBaiImageApi }).STBaiBaiImage!;
+  return (globalThis as { STBaiBaiImageFushu?: STBaiBaiImageApi }).STBaiBaiImageFushu!;
 }
 
 function entry(name: string): CharTagEntry {

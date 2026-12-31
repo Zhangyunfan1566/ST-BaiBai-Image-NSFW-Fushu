@@ -24,7 +24,7 @@ const BUILTIN_COMFY_ILLUST_ID_LITERAL = 'builtin_illust';
 
 async function hydrate(stored: Record<string, unknown>) {
   mocks.context = {
-    extensionSettings: { baibai_image_nsfw: stored },
+    extensionSettings: { baibai_image_fushu: stored },
     saveSettingsDebounced: vi.fn(),
   };
   const mod = await import('@/state/settings');

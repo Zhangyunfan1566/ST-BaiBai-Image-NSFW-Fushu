@@ -415,7 +415,7 @@ function savePromptSet() {
   } else {
     const target = settings.nai.promptSets.find(p => p.id === e.id);
     if (!target) {
-      toastr.error('这套提示词已被删除', '柏宝绘·性爱聚焦');
+      toastr.error('这套提示词已被删除', '柏宝绘·肥熟版');
       closePromptSet();
       return;
     }
@@ -654,7 +654,7 @@ async function confirmClearCard() {
       }
     }
     delete settings.nai.cardPreciseRefs[target.key];
-    toastr.success(`已清理「${target.name}」的精准参考配置`, '柏宝绘·性爱聚焦');
+    toastr.success(`已清理「${target.name}」的精准参考配置`, '柏宝绘·肥熟版');
   } finally {
     clearingCard.value = false;
   }

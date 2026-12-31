@@ -13,7 +13,7 @@ import { modalHost } from '@/state/ui';
  * expandMessageMedia 读的是 `chat[mesid].extra.media[data-index]` 数据模型,且该函数
  * 模块私有、未导出到 context——光加 class 会直接 bail。走官方 extra.media 那条路能白嫖
  * 灯箱,但图片会被挂到 `.mes_media_wrapper`(.mes_text 的兄弟节点),脱离 tag 的行内位置,
- * 与「图出现在 tag 所在段落」的核心设计冲突,还得再维护一份与 extra.bbiImage 平行的存储。
+ * 与「图出现在 tag 所在段落」的核心设计冲突,还得再维护一份与 extra.bbiFushuImage 平行的存储。
  *
  * 【长按保存】移动端能长按保存图片,靠三条约束共同保证,改动时务必保留:
  * 1. 只监听 click,绝不在图片上 preventDefault touchstart/touchend——长按唤出系统菜单时

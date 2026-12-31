@@ -32,14 +32,14 @@ import {
  */
 
 /** 与原版柏宝绘共存：主名被原版占用时，本 fork 退到带后缀的名字，不互相覆盖。 */
-const PUBLIC_API_KEY_PRIMARY = 'STBaiBaiImage';
-const PUBLIC_API_KEY_FALLBACK = 'STBaiBaiImageNsfw';
-const PUBLIC_READY_EVENT_PRIMARY = 'st-baibai-image:ready';
-const PUBLIC_CHANGED_EVENT_PRIMARY = 'st-baibai-image:changed';
+const PUBLIC_API_KEY_PRIMARY = 'STBaiBaiImageFushu';
+const PUBLIC_API_KEY_FALLBACK = 'STBaiBaiImageFushu';
+const PUBLIC_READY_EVENT_PRIMARY = 'st-baibai-image-fushu:ready';
+const PUBLIC_CHANGED_EVENT_PRIMARY = 'st-baibai-image-fushu:changed';
 let ownsPrimaryName = false;
 
-export const PUBLIC_READY_EVENT = 'st-baibai-image-nsfw:ready';
-export const PUBLIC_CHANGED_EVENT = 'st-baibai-image-nsfw:changed';
+export const PUBLIC_READY_EVENT = 'st-baibai-image-fushu:ready';
+export const PUBLIC_CHANGED_EVENT = 'st-baibai-image-fushu:changed';
 
 const capabilities: PublicCapabilities = {
   globalApi: true,
@@ -80,7 +80,7 @@ function emitNotice(type: PublicChangeNotice['type']): void {
     try {
       listener(clonePublic(detail));
     } catch (error) {
-      console.warn('[柏宝绘·性爱聚焦] 公共接口订阅回调异常', error);
+      console.warn('[柏宝绘·肥熟版] 公共接口订阅回调异常', error);
     }
   }
   const eventName = type === 'ready' ? PUBLIC_READY_EVENT : PUBLIC_CHANGED_EVENT;
@@ -88,7 +88,10 @@ function emitNotice(type: PublicChangeNotice['type']): void {
   // 只有在主名没被原版占走时才顺带发主事件，避免第三方收到双份通知
   if (ownsPrimaryName) {
     const primaryName = type === 'ready' ? PUBLIC_READY_EVENT_PRIMARY : PUBLIC_CHANGED_EVENT_PRIMARY;
-    window.dispatchEvent(new CustomEvent(primaryName, { detail: clonePublic(detail) }));
+    // 肥熟版的事件名就是自己的名字，和上面同一个，别发两遍
+    if (primaryName !== eventName) {
+      window.dispatchEvent(new CustomEvent(primaryName, { detail: clonePublic(detail) }));
+    }
   }
 }
 
@@ -151,5 +154,5 @@ export function registerPublicInterface(): void {
 
   ready = true;
   emitNotice('ready');
-  console.log('[柏宝绘·性爱聚焦] 公共接口已就绪', clonePublic(capabilities));
+  console.log('[柏宝绘·肥熟版] 公共接口已就绪', clonePublic(capabilities));
 }

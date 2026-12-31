@@ -22,7 +22,7 @@ vi.mock('@/st/context', () => ({
 
 async function hydrateWithNai(nai: Record<string, unknown>) {
   mocks.context = {
-    extensionSettings: { baibai_image_nsfw: { nai } },
+    extensionSettings: { baibai_image_fushu: { nai } },
     saveSettingsDebounced: vi.fn(),
   };
   const mod = await import('@/state/settings');

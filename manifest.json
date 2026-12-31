@@ -1,12 +1,12 @@
 {
-  "display_name": "柏宝绘·性爱聚焦",
+  "display_name": "柏宝绘·肥熟版",
   "loading_order": 100,
   "requires": [],
   "optional": [],
-  "js": "dist/index.js?ver=0.4.7-nsfw",
+  "js": "dist/index.js?ver=1.0.0",
   "author": "柏柏",
-  "version": "0.4.7-nsfw",
-  "homePage": "https://github.com/Zhangyunfan1566/ST-BaiBai-Image-NSFW",
+  "version": "1.0.0",
+  "homePage": "https://github.com/Zhangyunfan1566/ST-BaiBai-Image-NSFW-Fushu",
   "auto_update": false,
   "minimum_client_version": "1.12.13"
 }

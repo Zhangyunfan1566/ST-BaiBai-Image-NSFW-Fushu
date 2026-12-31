@@ -124,7 +124,7 @@ async function change(target: TestNode): Promise<void> {
 const prefix = '\u67cf\u5b9d\u7ed8_';
 const alpha = `${prefix}Alpha`;
 const beta = `${prefix}Beta`;
-const expandedKey = 'bbi.ui.galleryExpanded.v1';
+const expandedKey = 'bbi.fushu.ui.galleryExpanded.v1';
 /** 删除调用要的是归一化 key（解码、无前导斜杠），与组件 image.key、markImagesMissing 同一口径；<img> 用的编码 src 是另一回事（见 imageSrc）。 */
 const keyOf = (folder: string, file: string) => `user/images/${folder}/${file}`;
 let stored: Map<string, string>;
@@ -167,7 +167,7 @@ afterEach(() => {
 
 describe('gallery on-demand rendering', () => {
   it('starts folded without image nodes, including when old collapsed preferences exist', async () => {
-    stored.set('bbi.ui.galleryCollapsed.v1', JSON.stringify([beta]));
+    stored.set('bbi.fushu.ui.galleryCollapsed.v1', JSON.stringify([beta]));
     const root = await mount();
     expect(find(root, '.gal-fold-trigger').map(head => head.props['aria-expanded'])).toEqual([false, false]);
     expect(find(root, 'img')).toHaveLength(0);

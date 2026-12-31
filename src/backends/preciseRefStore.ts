@@ -15,7 +15,7 @@ import type { NaiPreciseRef, NaiPreciseRefData, NaiPreciseRefType } from '@/stat
  */
 
 const FETCH_TIMEOUT_MS = 20_000;
-const LOCAL_DB_NAME = 'baibai_image_nsfw_precise_refs'; // 与「柏宝绘」隔离：IndexedDB 库名不能共用
+const LOCAL_DB_NAME = 'baibai_image_fushu_precise_refs'; // 与「柏宝绘」隔离：IndexedDB 库名不能共用
 const LOCAL_DB_VERSION = 1;
 const LOCAL_STORE_NAME = 'precise_refs';
 const LOCAL_PATH_PREFIX = 'idb:';

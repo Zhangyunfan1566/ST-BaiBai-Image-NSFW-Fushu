@@ -45,7 +45,7 @@ describe('旧版 Vibe 设置迁移', () => {
     };
     mocks.context = {
       extensionSettings: {
-        baibai_image_nsfw: {
+        baibai_image_fushu: {
           nai: { vibes: [legacy] },
         },
       },
@@ -71,7 +71,7 @@ describe('旧版 Vibe 设置迁移', () => {
     // 老的逐张 enabled 折成默认方案的 vibeIds,条目本身不再带开关
     expect(settings.nai.vibes[0]).not.toHaveProperty('enabled');
     expect(settings.nai.plans[0].vibeIds).toEqual(['legacy-v1']);
-    const persisted = mocks.context.extensionSettings.baibai_image_nsfw.nai.vibes[0];
+    const persisted = mocks.context.extensionSettings.baibai_image_fushu.nai.vibes[0];
     expect(persisted).not.toHaveProperty('image');
     expect(persisted).not.toHaveProperty('thumbnail');
     expect(persisted).not.toHaveProperty('encodings');
@@ -84,7 +84,7 @@ describe('旧版 Vibe 设置迁移', () => {
       { id: 'legacy-2', image: 'B'.repeat(1024), thumbnail: '', encodings: {} },
     ];
     mocks.context = {
-      extensionSettings: { baibai_image_nsfw: { nai: { vibes } } },
+      extensionSettings: { baibai_image_fushu: { nai: { vibes } } },
       saveSettingsDebounced: vi.fn(),
     };
     mocks.saveVibeFiles
@@ -111,7 +111,7 @@ describe('旧版 Vibe 设置迁移', () => {
       encodings: {},
     };
     mocks.context = {
-      extensionSettings: { baibai_image_nsfw: { nai: { vibes: [legacy] } } },
+      extensionSettings: { baibai_image_fushu: { nai: { vibes: [legacy] } } },
       saveSettingsDebounced,
     };
     mocks.saveVibeFiles.mockRejectedValue(new Error('server 与 IndexedDB 都失败'));
@@ -119,7 +119,7 @@ describe('旧版 Vibe 设置迁移', () => {
     const { hydrateSettings } = await import('@/state/settings');
     await expect(hydrateSettings()).rejects.toThrow('server 与 IndexedDB 都失败');
 
-    expect(mocks.context.extensionSettings.baibai_image_nsfw.nai.vibes[0]).toBe(legacy);
+    expect(mocks.context.extensionSettings.baibai_image_fushu.nai.vibes[0]).toBe(legacy);
     expect(legacy).toHaveProperty('image');
     expect(saveSettingsDebounced).not.toHaveBeenCalled();
   });
@@ -131,7 +131,7 @@ describe('旧版 Vibe 设置迁移', () => {
       { id: 'legacy-failed', image: 'B'.repeat(1024), thumbnail: '', encodings: {} },
     ];
     mocks.context = {
-      extensionSettings: { baibai_image_nsfw: { nai: { vibes } } },
+      extensionSettings: { baibai_image_fushu: { nai: { vibes } } },
       saveSettingsDebounced,
     };
     mocks.saveVibeFiles

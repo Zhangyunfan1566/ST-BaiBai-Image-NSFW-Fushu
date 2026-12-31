@@ -24,7 +24,7 @@ vi.mock('@/st/context', () => ({
 
 async function hydrateWithNai(nai: Record<string, unknown> | undefined) {
   mocks.context = {
-    extensionSettings: { baibai_image_nsfw: nai === undefined ? {} : { nai } },
+    extensionSettings: { baibai_image_fushu: nai === undefined ? {} : { nai } },
     saveSettingsDebounced: vi.fn(),
   };
   const { hydrateSettings, settings } = await import('@/state/settings');
@@ -245,7 +245,7 @@ describe('effectiveNai:出图只认方案引用的接入点', () => {
   it('url/key 取方案引用的那条,其余出图参数取方案本身(换站不用重配)', async () => {
     mocks.context = {
       extensionSettings: {
-        baibai_image_nsfw: {
+        baibai_image_fushu: {
           nai: {
             url: 'https://legacy.example',
             key: 'legacy-key',
