@@ -79,7 +79,7 @@ const CONVERT_SPEC = `你是外貌 tag 转换器。把给出的角色中文外�
 规则:
 1. 只提取固定基础特征;服装、饰品、状态、表情、动作、场景一律不写。
 2. hair 与 eyes 是二次元角色身份锚点：描述里只要出现发色、发型/长度或瞳色线索就必须写入对应字段，不得遗漏或塞进 extra；hair 尽量同时保留颜色和长度/发型，eyes 保留颜色。
-3. 描述里没提的细节不要脑补,对应字段留空字符串。body 例外于「别脑补」:凡是成年女性角色,不论描述有没有提身材,body 必须写成超级肥美体型 tag(large breasts、curvy / plump / belly、wide hips / huge ass、thick thighs、long legs、mature female),不得留空或只写 slim;男性角色和未成年角色不适用。
+3. 描述里没提的细节不要脑补,对应字段留空字符串。body 例外于「别脑补」:描述里提到 成熟、熟女、母猪、丰满、肉感、肥腻、肥臀 等表示女性身体丰满的词时,body 必须写成超级肥美体型 tag(large breasts、curvy / plump / belly、wide hips / huge ass、thick thighs、muscular thighs、voluminous thighs with realistic mass、long legs、tall female、mature female),不得留空或只写 slim;男性角色和未成年角色不适用。
 4. 只返回一个 JSON 对象:{"角色名":{"sex":"...","hair":"...","eyes":"...","skin":"...","body":"...","extra":"..."}},键与输入的角色名完全一致;不要 Markdown 代码块、不要解释。`;
 
 /** 字段值清洗:换行压成空格、剥 bbi_image 系子标签字面量(防止污染注入格式)。 */

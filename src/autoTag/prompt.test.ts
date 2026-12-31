@@ -835,9 +835,9 @@ describe('auto tag prompt', () => {
     expect(all).toContain('wide hips / huge ass');
     expect(all).toContain('thick thighs / long legs');
     expect(all).toContain('mature female');
-    // 所有成年女性角色一律超级肥美
-    expect(all).toContain('**所有成年女性角色一律超级肥美**');
-    expect(all).toContain('body 都必须按超级肥美体型记录');
+    // 关键词触发（仅女性角色）
+    expect(all).toContain('**关键词触发（仅女性角色）**');
+    expect(all).toContain('body 必须按超级肥美体型记录');
     expect(all).toContain('不得留空，也不得只写 slim、petite');
   });
 
@@ -1126,7 +1126,7 @@ describe('自然语言条件段 expandNlSections', () => {
       ...illustrationComfy.map(set => set.spec),
     ];
     for (const text of specs) {
-      expect(text).toMatch(/超级肥美体型（所有成年女性角色|Super voluptuous body type \(ALL adult female/);
+      expect(text).toMatch(/超级肥美体型（关键词触发|Super voluptuous body type \(keyword-triggered/);
     }
     const thinkings = [
       DEFAULT_NAI_V5_THINKING,
@@ -1136,7 +1136,7 @@ describe('自然语言条件段 expandNlSections', () => {
     for (const text of thinkings) expect(text).toContain('超级肥美体型：');
   });
 
-  it('NAI 规范把丰满体型词包进 2.5:: 权重，ComfyUI 不用 NAI 权重语法', () => {
+  it('NAI 规范把丰满体型词包进 2:: 权重，ComfyUI 不用 NAI 权重语法', () => {
     const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
     const naiSpecs = [
       DEFAULT_NAI_V5_SPEC,
@@ -1144,20 +1144,20 @@ describe('自然语言条件段 expandNlSections', () => {
       ...BUILTIN_NAI_PROMPT_SETS.map(set => set.spec),
     ];
     for (const text of naiSpecs) {
-      expect(text).toContain('2.5::large breasts');
+      expect(text).toContain('2::large breasts');
       expect(text).toContain('(tag:1.5)');
       expect(text).toMatch(/NovelAI weighting|NovelAI 权重/);
     }
     // ComfyUI 不认 NAI 的 x::tag:: 语法，体重词不能带权重
     for (const set of illustrationComfy) {
-      expect(set.spec).not.toContain('2.5::');
+      expect(set.spec).not.toContain('2::');
     }
     // NAI 思维链的自查也核对权重
     for (const text of [DEFAULT_NAI_V5_THINKING, ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking)]) {
-      expect(text).toContain('2.5::…::');
+      expect(text).toContain('2::…::');
     }
-    // nvwa 破限词里同样写明体型词的 2.5:: 权重要求
-    expect(DEFAULT_JAILBREAK_PROMPT).toContain('2.5::large breasts');
+    // nvwa 破限词里同样写明体型词的 2:: 权重要求
+    expect(DEFAULT_JAILBREAK_PROMPT).toContain('2::large breasts');
     expect(DEFAULT_JAILBREAK_PROMPT).toContain('漏掉权重算输出未完成');
   });
 });

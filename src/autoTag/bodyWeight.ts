@@ -1,9 +1,9 @@
 /**
  * 丰满体型词的 NAI 权重后处理。
  *
- * 规范里已经要求模型把体型词写成 `2.5::...::`，但模型经常只写裸词（提示词太长、
+ * 规范里已经要求模型把体型词写成 `2::...::`，但模型经常只写裸词（提示词太长、
  * 指令被稀释）。这里在写回之前做一次确定性兜底：把裸写的体型词用 NAI 的精确
- * 权重语法 2.5 包成一组；已经带权重的块原样保留，绝不二次包裹。
+ * 权重语法 2.0 包成一组；已经带权重的块原样保留，绝不二次包裹。
  *
  * 只在 NAI 后端调用——ComfyUI 不认 `x::tag::` 语法。
  */
@@ -78,6 +78,24 @@ export const SUPER_BODY_DEFAULT: readonly string[] = [
  * 同一条 tag 里既有女性词又有男性词（单串模式的 1girl, 1boy）时不补：
  * 单串里没法把体型词绑到某个人身上，补了会把男性角色也画成这个体型。
  */
+/**
+ * 正文关键词：出现任意一个，才把「超级肥美」体型补进女性角色。
+ * 覆盖用户点名的 成熟 / 熟女 / 母猪 / 丰满 / 肉感 / 肥腻 / 肥臀，以及其它表示
+ * 女性身体丰满的词（含英文对应词）。
+ */
+export const SUPER_BODY_KEYWORDS: readonly string[] = [
+  '丰满', '丰腴', '丰润', '丰盈', '肉感', '肉乎乎', '熟女', '熟妇', '少妇', '成熟', '母猪', '肥美', '肥腻',
+  '丰乳肥臀', '大胸', '巨乳', '爆乳', '豪乳', '大屁股', '肥臀', '肉臀', '肉腿', '大长腿', '珠圆玉润', '前凸后翘',
+  'voluptuous', 'curvy', 'plump', 'thicc', 'busty', 'milf',
+];
+
+/** 正文里有没有触发「超级肥美」体型的关键词。 */
+export function hasSuperBodyKeyword(text: string): boolean {
+  if (!text) return false;
+  const lower = text.toLowerCase();
+  return SUPER_BODY_KEYWORDS.some(word => lower.includes(word));
+}
+
 export function ensureSuperBody(tag: string): string {
   if (!FEMALE_WORD_RE.test(tag)) return tag;
   if (MALE_WORD_RE.test(tag)) return tag;
@@ -87,14 +105,14 @@ export function ensureSuperBody(tag: string): string {
   return `${tag}, ${missing.join(', ')}`;
 }
 
-/** NAI 权重块：`2.5::a, b::` / `-1.5::c::` —— 已带权重的原样保留。 */
+/** NAI 权重块：`2::a, b::` / `-1.5::c::` —— 已带权重的原样保留。 */
 const WEIGHT_BLOCK_RE = /-?\d*\.?\d+::[\s\S]*?::/g;
 const PH_OPEN = '\u0001';
 const PH_CLOSE = '\u0001';
 const PH_RE = /^\u0001(\d+)\u0001$/;
 
 /**
- * 给一条 tag 串里的体型词补上 `2.5::...::` 权重。
+ * 给一条 tag 串里的体型词补上 `2::...::` 权重。
  *
  * - 只认整词（trim + 小写比较）；`small breasts` 不在表里，不会被加权。
  * - 相邻的多个体型词合成一组：`large breasts, curvy, plump` → `2::large breasts, curvy, plump::`。
@@ -115,7 +133,7 @@ export function applyBodyWeight(tag: string): string {
   let group: string[] = [];
   const flush = () => {
     if (group.length === 0) return;
-    out.push(`2.5::${group.join(', ')}::`);
+    out.push(`2::${group.join(', ')}::`);
     group = [];
   };
 
@@ -139,24 +157,30 @@ export function applyBodyWeight(tag: string): string {
   return out.join(', ');
 }
 
-/** 对整份 ImagePlan 的每张图（含每个角色的 Character Prompt）做一次体型加权。 */
+/**
+ * 对整份 ImagePlan 的每张图（含每个角色的 Character Prompt）做一次体型加权。
+ * `superBody` = 正文是否命中丰满关键词：命中才补「超级肥美」词，没命中只加权不补词。
+ */
 export function applyBodyWeightToPlan(
   plan: Pick<ImagePlan, 'images'>,
   naiCharPrompts = true,
+  superBody = true,
 ): void {
+  const fill = (tag: string) => (superBody ? ensureSuperBody(tag) : tag);
+
   for (const image of plan.images) {
     if (image.layout) continue; // 漫画走 layout，没有 tag 串
     if (naiCharPrompts && image.characters.length > 0) {
       // NAI V5：外貌必须写在角色块里，Base 只加权、不补词
       for (const character of image.characters) {
-        character.tag = applyBodyWeight(ensureSuperBody(character.tag));
+        character.tag = applyBodyWeight(fill(character.tag));
       }
       image.tag = applyBodyWeight(image.tag);
     } else {
       // 单串（NAI 4 / 无角色块）：在整条 tag 上补齐 + 加权
-      image.tag = applyBodyWeight(ensureSuperBody(image.tag));
+      image.tag = applyBodyWeight(fill(image.tag));
       for (const character of image.characters) {
-        character.tag = applyBodyWeight(ensureSuperBody(character.tag));
+        character.tag = applyBodyWeight(fill(character.tag));
       }
     }
   }

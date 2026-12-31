@@ -669,3 +669,27 @@ mature female::
   自动补的权重组从 `2::` 改成 `2.5::`
 
 验证：vue-tsc 0 错误；vitest 953 passed / 3 skipped；build 809.3 kB。
+
+---
+
+## 肥熟版 1.2.0：改回 2:: 权重，体型词改为关键词触发
+
+用户反馈「有点太肥了」。两项改动：
+
+1. **权重改回 `2::`**（原 2.5）：7 套规范示例/思维链自查/nvwa 破限词/代码兜底
+   全部从 2.5 改回 2.0。
+2. **体型词从「所有成年女性角色无条件」改回「关键词触发」**：
+   正文出现 成熟、熟女、母猪、丰满、肉感、肥腻、肥臀 等表示女性身体丰满的词
+   （以及 丰腴、丰润、丰盈、肉乎乎、熟妇、少妇、肥美、丰乳肥臀、大胸、巨乳、爆乳、
+   豪乳、大屁股、肉臀、肉腿、大长腿、珠圆玉润、前凸后翘，英文 voluptuous / curvy /
+   plump / thicc / busty / milf）时，才为该女性角色补「超级肥美」体型并包 2::；
+   正文没有这些词时不加。
+
+代码侧同步：
+- `bodyWeight.ts` 新增 `SUPER_BODY_KEYWORDS` + `hasSuperBodyKeyword(text)`；
+- `applyBodyWeightToPlan(plan, naiCharPrompts, superBody)` 第三个参数为关键词命中；
+- `runner.ts` 用清洗后的剧情文本 `preparedTarget.promptText` 判定后传进去；
+  未命中时只给已写出的体型词加权，不补词。
+- 角色记忆 `body` 规则、外貌转换提示词、nvwa 破限词同样回到关键词触发。
+
+验证：vue-tsc 0 错误；vitest 956 passed / 3 skipped；build 812.4 kB。

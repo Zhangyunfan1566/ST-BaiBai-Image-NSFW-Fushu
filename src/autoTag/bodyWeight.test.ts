@@ -1,25 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { applyBodyWeight, applyBodyWeightToPlan, ensureSuperBody } from '@/autoTag/bodyWeight';
+import { applyBodyWeight, applyBodyWeightToPlan, ensureSuperBody, hasSuperBodyKeyword } from '@/autoTag/bodyWeight';
 import type { ImagePlan } from '@/autoTag/protocol';
 
 describe('applyBodyWeight', () => {
-  it('把裸写的体型词包进 2.5:: 并相邻合成一组', () => {
+  it('把裸写的体型词包进 2:: 并相邻合成一组', () => {
     const out = applyBodyWeight('girl, large breasts, curvy, plump, wide hips, looking at viewer');
-    expect(out).toBe('girl, 2.5::large breasts, curvy, plump, wide hips::, looking at viewer');
+    expect(out).toBe('girl, 2::large breasts, curvy, plump, wide hips::, looking at viewer');
   });
 
   it('体重词之间夹了别的 tag 时分成两组', () => {
     const out = applyBodyWeight('girl, large breasts, smiling, thick thighs');
-    expect(out).toBe('girl, 2.5::large breasts::, smiling, 2.5::thick thighs::');
+    expect(out).toBe('girl, 2::large breasts::, smiling, 2::thick thighs::');
   });
 
   it('已有权重块原样保留，不会二次包裹', () => {
-    const out = applyBodyWeight('girl, 2.5::large breasts, curvy::, wide hips, smile');
-    expect(out).toBe('girl, 2.5::large breasts, curvy::, 2.5::wide hips::, smile');
+    const out = applyBodyWeight('girl, 2::large breasts, curvy::, wide hips, smile');
+    expect(out).toBe('girl, 2::large breasts, curvy::, 2::wide hips::, smile');
   });
 
   it('大小写不敏感', () => {
-    expect(applyBodyWeight('Large Breasts, Curvy')).toBe('2.5::Large Breasts, Curvy::');
+    expect(applyBodyWeight('Large Breasts, Curvy')).toBe('2::Large Breasts, Curvy::');
   });
 
   it('不在表里的词（含 small breasts）原样保留', () => {
@@ -49,9 +49,9 @@ describe('applyBodyWeightToPlan', () => {
 
   it('主 tag 只加权；角色 tag 补齐超级肥美词后再加权（NAI V5）', () => {
     applyBodyWeightToPlan(plan, true);
-    expect(plan.images[0].tag).toBe('1girl, 2.5::large breasts, wide hips::, smile');
+    expect(plan.images[0].tag).toBe('1girl, 2::large breasts, wide hips::, smile');
     expect(plan.images[0].characters[0].tag).toBe(
-      'girl, 2.5::huge ass, thick thighs::, looking at viewer, 2.5::large breasts, curvy, plump, belly, wide hips, muscular thighs, voluminous thighs with realistic mass, long legs, tall female, mature female::',
+      'girl, 2::huge ass, thick thighs::, looking at viewer, 2::large breasts, curvy, plump, belly, wide hips, muscular thighs, voluminous thighs with realistic mass, long legs, tall female, mature female::',
     );
   });
 
@@ -69,7 +69,7 @@ describe('applyBodyWeightToPlan', () => {
     ];
     applyBodyWeightToPlan({ images: single }, false);
     expect(single[0].tag).toBe(
-      '1girl, long hair, smile, 2.5::large breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, muscular thighs, voluminous thighs with realistic mass, long legs, tall female, mature female::',
+      '1girl, long hair, smile, 2::large breasts, curvy, plump, belly, wide hips, huge ass, thick thighs, muscular thighs, voluminous thighs with realistic mass, long legs, tall female, mature female::',
     );
   });
 
@@ -86,5 +86,37 @@ describe('applyBodyWeightToPlan', () => {
     expect(ensureSuperBody('girl, large breasts, smile')).toBe(
       'girl, large breasts, smile, curvy, plump, belly, wide hips, huge ass, thick thighs, muscular thighs, voluminous thighs with realistic mass, long legs, tall female, mature female',
     );
+  });
+});
+
+describe('hasSuperBodyKeyword', () => {
+  it('识别用户点名的丰满词', () => {
+    for (const word of ['成熟', '熟女', '母猪', '丰满', '肉感', '肥腻', '肥臀']) {
+      expect(hasSuperBodyKeyword(`她${word}的身体`)).toBe(true);
+    }
+  });
+
+  it('普通文本不命中', () => {
+    expect(hasSuperBodyKeyword('普通的对话，没有任何相关描写')).toBe(false);
+    expect(hasSuperBodyKeyword('')).toBe(false);
+  });
+});
+
+describe('applyBodyWeightToPlan 的关键词门槛', () => {
+  it('未命中关键词时不补词，只给已有的体型词加权', () => {
+    const images: ImagePlan['images'] = [
+      {
+        position: 'P1',
+        sourceLine: 0,
+        tag: '1girl, large breasts, wide hips, smile',
+        nl: '',
+        negative: '',
+        size: 'portrait',
+        characters: [{ name: '小雪', tag: 'girl, huge ass, thick thighs, looking at viewer', nl: '' }],
+      },
+    ];
+    applyBodyWeightToPlan({ images }, true, false);
+    expect(images[0].tag).toBe('1girl, 2::large breasts, wide hips::, smile');
+    expect(images[0].characters[0].tag).toBe('girl, 2::huge ass, thick thighs::, looking at viewer');
   });
 });
