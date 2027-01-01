@@ -522,9 +522,9 @@ async function confirmUpdate() {
   const toastr = (globalThis as Record<string, any>).toastr;
   try {
     await performUpdate();
-    toastr?.success?.('更新成功,正在刷新页面…', '柏宝绘·肥熟版');
+    toastr?.success?.('更新成功,正在刷新页面…', '柏宝绘角色特化');
   } catch (error) {
-    toastr?.error?.(`更新失败:${error instanceof Error ? error.message : String(error)}`, '柏宝绘·肥熟版');
+    toastr?.error?.(`更新失败:${error instanceof Error ? error.message : String(error)}`, '柏宝绘角色特化');
   }
 }
 </script>
@@ -561,7 +561,7 @@ async function confirmUpdate() {
     <!-- 总开关:整个插件的主控。全页唯一的大号滑动开关,与下方各项的小复选框拉开层级。 -->
     <div class="bbi-master" :class="{ 'is-off': !settings.enabled }">
       <span class="bbi-master-spine" aria-hidden="true"></span>
-      <span class="bbi-master-title">柏宝绘·肥熟版 · 文生图</span>
+      <span class="bbi-master-title">柏宝绘角色特化 · 文生图</span>
       <button
         type="button"
         role="switch"

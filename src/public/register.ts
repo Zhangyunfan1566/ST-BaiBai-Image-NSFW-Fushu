@@ -80,7 +80,7 @@ function emitNotice(type: PublicChangeNotice['type']): void {
     try {
       listener(clonePublic(detail));
     } catch (error) {
-      console.warn('[柏宝绘·肥熟版] 公共接口订阅回调异常', error);
+      console.warn('[柏宝绘角色特化] 公共接口订阅回调异常', error);
     }
   }
   const eventName = type === 'ready' ? PUBLIC_READY_EVENT : PUBLIC_CHANGED_EVENT;
@@ -88,7 +88,7 @@ function emitNotice(type: PublicChangeNotice['type']): void {
   // 只有在主名没被原版占走时才顺带发主事件，避免第三方收到双份通知
   if (ownsPrimaryName) {
     const primaryName = type === 'ready' ? PUBLIC_READY_EVENT_PRIMARY : PUBLIC_CHANGED_EVENT_PRIMARY;
-    // 肥熟版的事件名就是自己的名字，和上面同一个，别发两遍
+    // 本仓库的事件名就是自己的名字，和上面同一个，别发两遍
     if (primaryName !== eventName) {
       window.dispatchEvent(new CustomEvent(primaryName, { detail: clonePublic(detail) }));
     }
@@ -154,5 +154,5 @@ export function registerPublicInterface(): void {
 
   ready = true;
   emitNotice('ready');
-  console.log('[柏宝绘·肥熟版] 公共接口已就绪', clonePublic(capabilities));
+  console.log('[柏宝绘角色特化] 公共接口已就绪', clonePublic(capabilities));
 }

@@ -3,24 +3,24 @@ import { applyCharacterWeight, applyCharacterWeightToPlan } from '@/autoTag/body
 import type { ImagePlan } from '@/autoTag/protocol';
 
 describe('applyCharacterWeight', () => {
-  it('把女角色的整条 tag 用 3:: 包住', () => {
+  it('把女角色的整条 tag 用 1.5:: 包住', () => {
     expect(applyCharacterWeight('girl, long black hair, blue eyes, large breasts, white dress')).toBe(
-      '3::girl, long black hair, blue eyes, large breasts, white dress::',
+      '1.5::girl, long black hair, blue eyes, large breasts, white dress::',
     );
   });
 
-  it('男角色同样包（3::boy, …::）', () => {
+  it('男角色同样包（1.5::boy, …::）', () => {
     expect(applyCharacterWeight('boy, short black hair, brown eyes, muscular, black shirt')).toBe(
-      '3::boy, short black hair, brown eyes, muscular, black shirt::',
+      '1.5::boy, short black hair, brown eyes, muscular, black shirt::',
     );
   });
 
   it('已经整条包过的不会套两层', () => {
-    expect(applyCharacterWeight('3::girl, long hair::')).toBe('3::girl, long hair::');
+    expect(applyCharacterWeight('1.5::girl, long hair::')).toBe('1.5::girl, long hair::');
   });
 
-  it('里层已有个别权重块时先拍平，再整条包 3::', () => {
-    expect(applyCharacterWeight('girl, 2::large breasts::, smile')).toBe('3::girl, large breasts, smile::');
+  it('里层已有个别权重块时先拍平，再整条包 1.5::', () => {
+    expect(applyCharacterWeight('girl, 2::large breasts::, smile')).toBe('1.5::girl, large breasts, smile::');
   });
 
   it('空串、空白串原样返回', () => {
@@ -47,10 +47,10 @@ describe('applyCharacterWeightToPlan', () => {
     ],
   };
 
-  it('每个角色槽都整条包 3::，Base 不动', () => {
+  it('每个角色槽都整条包 1.5::，Base 不动', () => {
     applyCharacterWeightToPlan(plan, true);
-    expect(plan.images[0].characters[0].tag).toBe('3::girl, long hair, blue eyes, large breasts::');
-    expect(plan.images[0].characters[1].tag).toBe('3::boy, short hair, muscular::');
+    expect(plan.images[0].characters[0].tag).toBe('1.5::girl, long hair, blue eyes, large breasts::');
+    expect(plan.images[0].characters[1].tag).toBe('1.5::boy, short hair, muscular::');
     expect(plan.images[0].tag).toBe('1girl, 1boy, classroom, smile');
   });
 

@@ -1,11 +1,11 @@
 {
-  "display_name": "柏宝绘·肥熟版",
+  "display_name": "柏宝绘角色特化",
   "loading_order": 100,
   "requires": [],
   "optional": [],
-  "js": "dist/index.js?ver=1.4.0",
+  "js": "dist/index.js?ver=1.5.0",
   "author": "柏柏",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "homePage": "https://github.com/Zhangyunfan1566/ST-BaiBai-Image-NSFW-Fushu",
   "auto_update": false,
   "minimum_client_version": "1.12.13"

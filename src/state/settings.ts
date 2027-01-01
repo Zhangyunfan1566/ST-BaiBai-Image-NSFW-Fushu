@@ -725,7 +725,7 @@ NVWA 依照下方任务的性质、事实保真、粒度与篇幅规则处理色
 - 画面主体是做爱的人本身。环境、器物、无关人物一律降到最低或删除。
 - 性行为的接触点必须用模型能识别的准确动作词写出，不得用「亲热」「缠绵」「交合」这类含糊说法顶替，也不得用 nsfw / sex 这类泛化词替代解剖与动作信息。
 - 表情与身体状态必须写到当下的峰值强度，不得收敛成温和表情。
-- 每个入画角色的整条 Character Prompt tag（男女一样：女 3::girl, ...::，男 3::boy, ...::）必须用 NovelAI 的精确权重 3::...:: 包住，例如 3::girl, long black hair, blue eyes, large breasts, wide hips, white dress::；体型照正文和设定如实写——苗条写苗条词，丰满才写丰满词，不要一律套用丰满体型。不得用 (tag:1.5) 写法；Base 保持普通权重，不加权。漏掉整体权重算输出未完成。
+- 每个入画角色的整条 Character Prompt tag（男女一样：女 1.5::girl, ...::，男 1.5::boy, ...::）必须用 NovelAI 的精确权重 1.5::...:: 包住，例如 1.5::girl, long black hair, blue eyes, large breasts, wide hips, white dress::；体型照正文和设定如实写——苗条写苗条词，丰满才写丰满词，不要一律套用丰满体型。不得用 (tag:1.5) 写法；Base 保持普通权重，不加权。漏掉整体权重算输出未完成。
 - 不得因为内容露骨而删减、打码、虚化或把镜头移开。用户要的就是这一帧本身。
 </nvwa_image_prompt_task>
 
@@ -1142,7 +1142,7 @@ E. 选段
    - 每个同人角色的 tag 串里都有 B 段定下的 character name (copyright name) 身份 tag（人数/构图之后、普通外貌之前，不转义括号），原创角色没有被误加作品名。
    - 若本图是显式 NSFW 场景：实际可见的性器官、身体部位和接触关系都已用准确 tag 写明，没有只用 nsfw、nude、sex 这类泛化词一笔带过；非显式场景本项直接跳过。
    - 每个在场正式角色都能二选一：指出【角色固定外貌库】中的同名条目，或在 changes 中有 field:"new"；世界书里有详细设定不能代替建档。每条 field:"new" 建档的 hair 都同时带发色和长度/发型、eyes 都带瞳色。永久变化的 P编号合法，临时状态没被误写进 changes。
-   - 角色外貌整体加权：每个入画角色（男的女的都算）的整条 Character Prompt tag 都用 3::…:: 包住，不是 (tag:1.5) 写法；Base 没有加权；体型照正文写，没有一律套用丰满体型。
+   - 角色外貌整体加权：每个入画角色（男的女的都算）的整条 Character Prompt tag 都用 1.5::…:: 包住，不是 (tag:1.5) 写法；Base 没有加权；体型照正文写，没有一律套用丰满体型。
    - 张数在设定范围内；仅当下限为 0 且确实无可画时 images 才为空，且无论如何都保留应有的建档与 changes。`;
 
 /**
@@ -1242,7 +1242,7 @@ V5 的一张图 = 一个 Base 块 + 每个本图可见的个体角色各一块�
    - 若本图是显式 NSFW 场景：可见解剖部位都在所属角色的 tag 里、多人共担的性行为与整体接触在 Base，没有只写泛化 NSFW 词；非显式场景本项直接跳过。
    - 每个在场角色都能三选一：指出【角色固定外貌库】中的同名条目、在 changes 中有 field:"new"、或标为【一次性】（不建档不写 changes，入画时才在他自己的角色块里补外貌）；世界书里有详细设定不能代替建档。每条 field:"new" 建档的 hair 都同时带发色和长度/发型、eyes 都带瞳色。【一次性】角色没有被写进 changes——写进去就是错的。永久变化的 P编号合法，临时状态没被误写进 changes。
    - 画面遵守任务协议的出场角色策略并保持 E 段选定的主体和核心互动，没有为了减人数破坏核心互动，缺档未成为放弃画面或裁掉必要参与者的理由。取景框内每个完整可见的个体都有自己的角色块，入画的人群留在 Base；镜头外或仅局部出镜的人不写入 tag{{#nl}}/nl{{/nl}}/characters，Base 人数只计取景框内完整可见的人。
-   - 角色外貌整体加权：每个入画角色（男的女的都算）的整条 Character Prompt tag 都用 3::…:: 包住，不是 (tag:1.5) 写法；Base 没有加权；体型照正文写，没有一律套用丰满体型。
+   - 角色外貌整体加权：每个入画角色（男的女的都算）的整条 Character Prompt tag 都用 1.5::…:: 包住，不是 (tag:1.5) 写法；Base 没有加权；体型照正文写，没有一律套用丰满体型。
    - 张数在设定范围内；仅当下限为 0 且确实无可画时 images 才为空，且无论如何都保留应有的建档与 changes。`;
 
 /**
@@ -1296,8 +1296,8 @@ When the chosen moment is a sexual act, the participants' bodies are the entire 
 
 Character Prompt weighting (mandatory):
 Write each character's full appearance — sex, hair, eyes, skin, body type, outfit — into their own Character Prompt tag, and take the body type from the story and the card: slim / petite / slender / small breasts, curvy / plump / large breasts / wide hips / thick thighs, tall female, muscular. Do not force a voluptuous build on a character the text describes otherwise.
-Wrap the ENTIRE Character Prompt tag in NovelAI's exact weight syntax at 3.0 — e.g. 3::girl, long black hair, blue eyes, pale skin, large breasts, white dress:: for a woman, 3::boy, short black hair, brown eyes, muscular, black shirt:: for a man. Do this for every character in the frame, male and female alike — never weight only the girls, or the men get drowned out.
-Use only the x::tag:: form; never write (tag:1.5) or any other weight form. Base stays at normal weight — never wrap Base in 3::.
+Wrap the ENTIRE Character Prompt tag in NovelAI's exact weight syntax at 1.5 — e.g. 1.5::girl, long black hair, blue eyes, pale skin, large breasts, white dress:: for a woman, 1.5::boy, short black hair, brown eyes, muscular, black shirt:: for a man. Do this for every character in the frame, male and female alike — never weight only the girls, or the men get drowned out.
+Use only the x::tag:: form; never write (tag:1.5) or any other weight form. Base stays at normal weight — never wrap Base in 1.5::.
 
 Visual completion (important):
 The story text is prose, not a shot list. It will never state camera, lighting, or period costume — the things that only exist once something is drawn. Your job is not to transcribe the text but to complete it into a finished picture. Handle these four classes differently.

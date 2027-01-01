@@ -722,3 +722,14 @@ mature female::
 - **体型照正文/设定写**：苗条 slim / petite / slender，丰满 curvy / plump / large breasts / wide hips / thick thighs，高挑 tall female，肌肉 muscular；不得一律套用丰满体型。
 - **代码兜底**：`src/autoTag/bodyWeight.ts` 重写——只在 NAI 4.5/V5（有原生角色槽）时，把每个 `characters[].tag` 剥掉旧权重标记后用 `3::…::` 包住；Base 与漫画 layout 不动；没有角色槽的旧模型不动。
 - 7 套规范 + 7 条思维链 + nvwa 破限词 + `prompt.ts` 建档规则 + `charAnchors.ts` 的体型口径同步改。
+
+---
+
+## 1.5.0：改名「柏宝绘角色特化」，角色整体权重 3.0 → 1.5
+
+- 显示名改为 **柏宝绘角色特化**（设置页标题、顶栏图标提示、所有 toastr 标题、控制台日志、manifest）。
+- 角色槽整体权重由 `3::…::` 降为 **`1.5::…::`**（`CHARACTER_WEIGHT = '1.5'`）：
+  7 套规范、7 条思维链、nvwa 破限词、代码兜底全部同步。
+- 内部标识符**保持不动**，老用户的设置与角色库不丢：
+  `baibai_image_fushu`、`baibai_image_fushu_char_tags`、`_char_global`、`baibai_image_fushu_vibes/_precise_refs`、
+  `STBaiBaiImageFushu`、`st-baibai-image-fushu:ready|changed`、`bbi.fushu.*`、仓库名 `ST-BaiBai-Image-NSFW-Fushu`。
