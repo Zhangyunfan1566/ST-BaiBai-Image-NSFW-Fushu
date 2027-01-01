@@ -835,10 +835,10 @@ describe('auto tag prompt', () => {
     expect(all).toContain('wide hips / huge ass');
     expect(all).toContain('thick thighs / long legs');
     expect(all).toContain('mature female');
-    // 关键词触发（仅女性角色）
-    expect(all).toContain('**关键词触发（仅女性角色）**');
-    expect(all).toContain('body 必须按超级肥美体型记录');
-    expect(all).toContain('不得留空，也不得只写 slim、petite');
+    // 体型按正文写（不分性别），不再是「命中关键词就一律丰满」
+    expect(all).toContain('**体型照正文写（不分性别）**');
+    expect(all).toContain('body 按正文或设定里该角色的实际体型记录');
+    expect(all).toContain('不得一律套用丰满体型');
   });
 
   it('keeps first-appearance profiling enabled when BaiBai Book memory exists', async () => {
@@ -1115,7 +1115,7 @@ describe('自然语言条件段 expandNlSections', () => {
     }
   });
 
-  it('超级肥美体型条款覆盖全部规范与思维链', () => {
+  it('体型按正文写 + 角色槽整体加权条款覆盖全部规范与思维链（1.4）', () => {
     // 漫画(MOSS)规范走自然语言 caption，不写 danbooru 标签，不在本条款适用范围。
     const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
     const specs = [
@@ -1126,39 +1126,42 @@ describe('自然语言条件段 expandNlSections', () => {
       ...illustrationComfy.map(set => set.spec),
     ];
     for (const text of specs) {
-      expect(text).toMatch(/超级肥美体型（关键词触发|Super voluptuous body type \(keyword-triggered/);
+      expect(text).toMatch(/角色体型（按正文与设定写；男女通用；强制）|Character Prompt weighting \(mandatory\)/);
+      expect(text).not.toMatch(/超级肥美体型（关键词触发|Super voluptuous body type/);
     }
     const thinkings = [
       DEFAULT_NAI_V5_THINKING,
       ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking),
       ...illustrationComfy.map(set => set.thinking),
     ];
-    for (const text of thinkings) expect(text).toContain('超级肥美体型：');
+    for (const text of thinkings) expect(text).toMatch(/角色外貌整体加权：|角色外貌：/);
+    for (const text of thinkings) expect(text).not.toContain('超级肥美体型：');
   });
 
-  it('NAI 规范把丰满体型词包进 2:: 权重，ComfyUI 不用 NAI 权重语法', () => {
+  it('NAI 规范把整个角色槽包进 3:: 权重（男女都包），ComfyUI 不用 NAI 权重语法', () => {
     const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
     const naiSpecs = [
       DEFAULT_NAI_V5_SPEC,
-      DEFAULT_NAI_SPEC,
       ...BUILTIN_NAI_PROMPT_SETS.map(set => set.spec),
     ];
     for (const text of naiSpecs) {
-      expect(text).toContain('2::large breasts');
+      expect(text).toContain('Character Prompt weighting (mandatory)');
+      expect(text).toContain('3::girl, long black hair');
+      expect(text).toContain('3::boy');
       expect(text).toContain('(tag:1.5)');
-      expect(text).toMatch(/NovelAI weighting|NovelAI 权重/);
     }
-    // ComfyUI 不认 NAI 的 x::tag:: 语法，体重词不能带权重
+    // ComfyUI 不认 NAI 的 x::tag:: 语法，不能带权重
     for (const set of illustrationComfy) {
+      expect(set.spec).not.toContain('3::');
       expect(set.spec).not.toContain('2::');
     }
-    // NAI 思维链的自查也核对权重
+    // NAI 思维链的自查也核对整体权重
     for (const text of [DEFAULT_NAI_V5_THINKING, ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking)]) {
-      expect(text).toContain('2::…::');
+      expect(text).toContain('3::…::');
     }
-    // nvwa 破限词里同样写明体型词的 2:: 权重要求
-    expect(DEFAULT_JAILBREAK_PROMPT).toContain('2::large breasts');
-    expect(DEFAULT_JAILBREAK_PROMPT).toContain('漏掉权重算输出未完成');
+    // nvwa 破限词里同样写明整体 3:: 权重要求
+    expect(DEFAULT_JAILBREAK_PROMPT).toContain('3::girl');
+    expect(DEFAULT_JAILBREAK_PROMPT).toContain('漏掉整体权重算输出未完成');
   });
 });
 

@@ -20,7 +20,7 @@ import {
 import { resolveTagGenSelection } from '@/autoTag/presetMode';
 import { beginGeneration, clearGeneration, consumeGeneration } from '@/autoTag/generationGate';
 import { autoTagProfile, buildAutoTagMessages, buildPresetWorldInfoScanPrompts } from '@/autoTag/prompt';
-import { applyBodyWeightToPlan, hasSuperBodyKeyword } from '@/autoTag/bodyWeight';
+import { applyCharacterWeightToPlan } from '@/autoTag/bodyWeight';
 import { rebaseImagePositions, type RebaseReport } from '@/autoTag/rebase';
 import { buildSlotTaskNote } from '@/autoTag/slotPlan';
 import {
@@ -609,10 +609,9 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
       }
       for (const n of tagRes.unknown) unknownNames.add(n);
     }
-    // NAI 体型词权重兜底：模型漏写 2.5:: 时由插件补上（ComfyUI 不认这语法，不动它）。
+    // NAI 角色槽整体加权兜底：模型漏写 3::…:: 时由插件把整条角色 tag 包上（ComfyUI 不认这语法，不动它）。
     if (settings.defaultBackend === 'nai') {
-      // 只有正文命中丰满关键词才补「超级肥美」这套词；没命中就只给已有体型词套权重。
-      applyBodyWeightToPlan(plan, profile.naiCharPrompts, hasSuperBodyKeyword(preparedTarget.promptText));
+      applyCharacterWeightToPlan(plan, profile.naiCharPrompts);
     }
     if (unknownNames.size) {
       // 模型认为这是角色、却没给它建档 —— 该角色在图里将完全没有外貌。
