@@ -33,14 +33,19 @@ beforeEach(() => {
 describe('registerPublicInterface', () => {
   it('publishes on globalThis and announces readiness (the two ways to find it)', async () => {
     const ready = vi.fn();
+    const standardReady = vi.fn();
     // 比柏宝绘先加载的第三方只能靠事件——只给 globalThis 会逼它自己写轮询
     window.addEventListener(PUBLIC_READY_EVENT, ready);
+    window.addEventListener('st-baibai-image:ready', standardReady);
     vi.spyOn(console, 'log').mockImplementation(() => {});
 
     registerPublicInterface();
     await settle();
 
     expect(api()).toBeDefined();
+    // 没装原版时占上主名，终端这类只认 STBaiBaiImage 的第三方才检测得到
+    expect((globalThis as { STBaiBaiImage?: STBaiBaiImageApi }).STBaiBaiImage).toBe(api());
+    expect(standardReady).toHaveBeenCalledTimes(1);
     expect(ready).toHaveBeenCalledTimes(1);
     const detail = (ready.mock.calls[0][0] as CustomEvent).detail as Record<string, unknown>;
     expect(detail).toMatchObject({ type: 'ready', apiVersion: 1, chatId: 'chat-a' });

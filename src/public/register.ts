@@ -31,11 +31,15 @@ import {
  * 只给其中一条,另一半场合的第三方就得写轮询——那是我们的锅,不是它的。
  */
 
-/** 与原版柏宝绘共存：主名被原版占用时，本 fork 退到带后缀的名字，不互相覆盖。 */
-const PUBLIC_API_KEY_PRIMARY = 'STBaiBaiImageFushu';
+/**
+ * 与原版柏宝绘共存：主名被原版占用时，本 fork 退到带后缀的名字，不互相覆盖。
+ * 主名空着时必须占主名和主事件——终端等第三方只认 `STBaiBaiImage` 与
+ * `st-baibai-image:ready/changed`，否则检测不到本 fork。
+ */
+const PUBLIC_API_KEY_PRIMARY = 'STBaiBaiImage';
 const PUBLIC_API_KEY_FALLBACK = 'STBaiBaiImageFushu';
-const PUBLIC_READY_EVENT_PRIMARY = 'st-baibai-image-fushu:ready';
-const PUBLIC_CHANGED_EVENT_PRIMARY = 'st-baibai-image-fushu:changed';
+const PUBLIC_READY_EVENT_PRIMARY = 'st-baibai-image:ready';
+const PUBLIC_CHANGED_EVENT_PRIMARY = 'st-baibai-image:changed';
 let ownsPrimaryName = false;
 
 export const PUBLIC_READY_EVENT = 'st-baibai-image-fushu:ready';
