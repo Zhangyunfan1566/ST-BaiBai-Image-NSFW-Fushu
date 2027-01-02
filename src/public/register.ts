@@ -93,7 +93,9 @@ function emitNotice(type: PublicChangeNotice['type']): void {
   if (ownsPrimaryName) {
     const primaryName = type === 'ready' ? PUBLIC_READY_EVENT_PRIMARY : PUBLIC_CHANGED_EVENT_PRIMARY;
     // 本仓库的事件名就是自己的名字，和上面同一个，别发两遍
-    if (primaryName !== eventName) {
+    // 主名与 fork 名是两组字面量类型，TS 认为不可能相等；运行时 ownsPrimaryName 为真时
+    // 两者确实不同（一组 -fushu 后缀），这里放宽成 string 再比。
+    if ((primaryName as string) !== (eventName as string)) {
       window.dispatchEvent(new CustomEvent(primaryName, { detail: clonePublic(detail) }));
     }
   }

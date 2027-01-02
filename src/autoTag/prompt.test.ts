@@ -1138,7 +1138,7 @@ describe('自然语言条件段 expandNlSections', () => {
     for (const text of thinkings) expect(text).not.toContain('超级肥美体型：');
   });
 
-  it('NAI 规范把整个角色槽包进 1.5:: 权重（男女都包），ComfyUI 不用 NAI 权重语法', () => {
+  it('NAI 规范把整个角色槽包进 1.8:: 权重（男女都包），ComfyUI 不用 NAI 权重语法', () => {
     const illustrationComfy = BUILTIN_COMFY_PROMPT_SETS.filter(set => set.kind !== 'comic');
     const naiSpecs = [
       DEFAULT_NAI_V5_SPEC,
@@ -1146,21 +1146,21 @@ describe('自然语言条件段 expandNlSections', () => {
     ];
     for (const text of naiSpecs) {
       expect(text).toContain('Character Prompt weighting (mandatory)');
-      expect(text).toContain('1.5::girl, long black hair');
-      expect(text).toContain('1.5::boy');
+      expect(text).toContain('1.8::girl, long black hair');
+      expect(text).toContain('1.8::boy');
       expect(text).toContain('(tag:1.5)');
     }
     // ComfyUI 不认 NAI 的 x::tag:: 语法，不能带权重
     for (const set of illustrationComfy) {
-      expect(set.spec).not.toContain('1.5::');
+      expect(set.spec).not.toContain('1.8::');
       expect(set.spec).not.toContain('2::');
     }
     // NAI 思维链的自查也核对整体权重
     for (const text of [DEFAULT_NAI_V5_THINKING, ...BUILTIN_NAI_PROMPT_SETS.map(set => set.thinking)]) {
-      expect(text).toContain('1.5::…::');
+      expect(text).toContain('1.8::…::');
     }
-    // nvwa 破限词里同样写明整体 1.5:: 权重要求
-    expect(DEFAULT_JAILBREAK_PROMPT).toContain('1.5::girl');
+    // nvwa 破限词里同样写明整体 1.8:: 权重要求
+    expect(DEFAULT_JAILBREAK_PROMPT).toContain('1.8::girl');
     expect(DEFAULT_JAILBREAK_PROMPT).toContain('漏掉整体权重算输出未完成');
   });
 });

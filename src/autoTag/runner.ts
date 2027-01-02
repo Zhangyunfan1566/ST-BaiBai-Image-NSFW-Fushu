@@ -609,7 +609,7 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
       }
       for (const n of tagRes.unknown) unknownNames.add(n);
     }
-    // NAI 角色槽整体加权兜底：模型漏写 1.5::…:: 时由插件把整条角色 tag 包上（ComfyUI 不认这语法，不动它）。
+    // NAI 角色槽整体加权兜底：模型漏写 1.8::…:: 时由插件把整条角色 tag 包上（ComfyUI 不认这语法，不动它）。
     if (settings.defaultBackend === 'nai') {
       applyCharacterWeightToPlan(plan, profile.naiCharPrompts);
     }

@@ -50,8 +50,8 @@ Name consistency (critical — the plugin matches names verbatim):
 
 Character Prompt weighting (mandatory):
 Write each character's full appearance — sex, hair, eyes, skin, body type, outfit — into their own Character Prompt tag, and take the body type from the story and the card: slim / petite / slender / small breasts, curvy / plump / large breasts / wide hips / thick thighs, tall female, muscular. Do not force a voluptuous build on a character the text describes otherwise.
-Wrap the ENTIRE Character Prompt tag in NovelAI's exact weight syntax at 1.5 — e.g. 1.5::girl, long black hair, blue eyes, pale skin, large breasts, white dress:: for a woman, 1.5::boy, short black hair, brown eyes, muscular, black shirt:: for a man. Do this for every character in the frame, male and female alike — never weight only the girls, or the men get drowned out.
-Use only the x::tag:: form; never write (tag:1.5) or any other weight form. Base stays at normal weight — never wrap Base in 1.5::.
+Wrap the ENTIRE Character Prompt tag in NovelAI's exact weight syntax at 1.8 — e.g. 1.8::girl, long black hair, blue eyes, pale skin, large breasts, white dress:: for a woman, 1.8::boy, short black hair, brown eyes, muscular, black shirt:: for a man. Do this for every character in the frame, male and female alike — never weight only the girls, or the men get drowned out.
+Use only the x::tag:: form; never write (tag:1.5) or any other weight form. Base stays at normal weight — never wrap Base in 1.8::.
 
 Cinematography & Visual Completion (core of this preset):
 Treat yourself as a film director and cinematographer, not a passport photographer. Actively avoid default flat eye-level centered medium shots where characters merely stand facing forward.
@@ -141,7 +141,7 @@ V5 一张图 = 一个 Base 块 + 每个本图可见个体角色各一块（按�
    - 每张图的 Base 都落了「唯一景别 + 明确机位/层次 + 方向光影」，没有退化成平视无光站桩；多图之间机位/景别有变化。
    - Base 与角色块边界干净；每个可见个体都有角色块，表情与视线都是标准 danbooru 词；同人角色 fandom 在首且不转义括号；名字逐字保持原文。
    - 剧情、地形、天气与出场角色全部忠于正文与任务协议出场策略，无编造、无镜头外人物混入 Base。
-   - 角色外貌整体加权：每个入画角色（男的女的都算）的整条 Character Prompt tag 都用 1.5::…:: 包住，不是 (tag:1.5) 写法；Base 没有加权；体型照正文写，没有一律套用丰满体型。
+   - 角色外貌整体加权：每个入画角色（男的女的都算）的整条 Character Prompt tag 都用 1.8::…:: 包住，不是 (tag:1.5) 写法；Base 没有加权；体型照正文写，没有一律套用丰满体型。
    - 建档与 changes 完备（含【一次性】未进 changes、hair/eyes 完整）；张数在设定范围内。核对完直接闭合 </thinking> 并输出 JSON。`;
 
 /* ============================================================================
@@ -195,8 +195,8 @@ L6. Never soften, censor, blur, mosaic, or cut away from the act because it is e
 
 Character Prompt weighting (mandatory):
 Write each character's full appearance — sex, hair, eyes, skin, body type, outfit — into their own Character Prompt tag, and take the body type from the story and the card: slim / petite / slender / small breasts, curvy / plump / large breasts / wide hips / thick thighs, tall female, muscular. Do not force a voluptuous build on a character the text describes otherwise.
-Wrap the ENTIRE Character Prompt tag in NovelAI's exact weight syntax at 1.5 — e.g. 1.5::girl, long black hair, blue eyes, pale skin, large breasts, white dress:: for a woman, 1.5::boy, short black hair, brown eyes, muscular, black shirt:: for a man. Do this for every character in the frame, male and female alike — never weight only the girls, or the men get drowned out.
-Use only the x::tag:: form; never write (tag:1.5) or any other weight form. Base stays at normal weight — never wrap Base in 1.5::.
+Wrap the ENTIRE Character Prompt tag in NovelAI's exact weight syntax at 1.8 — e.g. 1.8::girl, long black hair, blue eyes, pale skin, large breasts, white dress:: for a woman, 1.8::boy, short black hair, brown eyes, muscular, black shirt:: for a man. Do this for every character in the frame, male and female alike — never weight only the girls, or the men get drowned out.
+Use only the x::tag:: form; never write (tag:1.5) or any other weight form. Base stays at normal weight — never wrap Base in 1.8::.
 
 Sensual Framing, Camera & Lighting (core of this preset):
 1. Framing & focus (put in Base):
@@ -284,7 +284,7 @@ V5 一张图 = 一个 Base 块 + 每个本图可见个体角色各一块（从�
    - Base 与角色块分工干净；每个完整可见个体都有角色块，表情/视线为标准词，同人 fandom 在首且不转义括号，名字逐字保持原文。
    - 严格遵守任务协议的出场角色策略（POV 时镜头外的人未写进 characters[]，也未计入 Base 人数）。
    - 取景铁律已满足：场景 ≤1 且无布景堆砌、无 wide shot；未参与性行为的在场者未入画也未计入人数；每个参与者脸都在画内且各有激烈档表情词；接触点为精确动作 tag；强度与身体状态 tag 至少落两个。
-   - 角色外貌整体加权：每个入画角色（男的女的都算）的整条 Character Prompt tag 都用 1.5::…:: 包住，不是 (tag:1.5) 写法；Base 没有加权；体型照正文写，没有一律套用丰满体型。
+   - 角色外貌整体加权：每个入画角色（男的女的都算）的整条 Character Prompt tag 都用 1.8::…:: 包住，不是 (tag:1.5) 写法；Base 没有加权；体型照正文写，没有一律套用丰满体型。
    - 建档与 changes 完备（裸露/临时穿脱/性姿势未误写进永久档案）；张数在设定范围内。核对完直接闭合 </thinking> 并输出 JSON。`;
 
 /* ============================================================================

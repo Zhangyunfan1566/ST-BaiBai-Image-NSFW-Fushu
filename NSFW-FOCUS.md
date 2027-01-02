@@ -733,3 +733,10 @@ mature female::
 - 内部标识符**保持不动**，老用户的设置与角色库不丢：
   `baibai_image_fushu`、`baibai_image_fushu_char_tags`、`_char_global`、`baibai_image_fushu_vibes/_precise_refs`、
   `STBaiBaiImageFushu`、`st-baibai-image-fushu:ready|changed`、`bbi.fushu.*`、仓库名 `ST-BaiBai-Image-NSFW-Fushu`。
+
+---
+
+## 1.6.0：角色整体权重 1.5 → 1.8
+
+- `CHARACTER_WEIGHT` `1.5` → `1.8`；7 套规范、7 条思维链、nvwa 破限词、代码兜底全部同步。
+- 其余（显示名、内部 key、事件名）不变。
